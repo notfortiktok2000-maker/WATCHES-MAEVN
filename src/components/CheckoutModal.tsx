@@ -93,6 +93,13 @@ export default function CheckoutModal({ isOpen, onClose }: { isOpen: boolean, on
 
       if (error) throw error;
       
+      if (typeof window !== 'undefined' && (window as any).fbq) {
+        (window as any).fbq('track', 'Purchase', {
+          value: cartTotal,
+          currency: 'MAD'
+        });
+      }
+      
       clearCart();
       onClose();
       navigate('/thank-you', { state: { orderSuccess: true } });
