@@ -12,6 +12,7 @@ import Header from "./components/Header";
 import Home from "./pages/Home";
 import Catalogue from "./pages/Catalogue";
 import CheckoutPage from "./pages/CheckoutPage";
+import ThankYou from "./pages/ThankYou";
 
 export default function App() {
   return (
@@ -26,6 +27,7 @@ export default function App() {
                 <Route path="/" element={<Home />} />
                 <Route path="/catalogue" element={<Catalogue />} />
                 <Route path="/checkout" element={<CheckoutPage />} />
+                <Route path="/thank-you" element={<ThankYou />} />
               </Routes>
             </div>
           </div>

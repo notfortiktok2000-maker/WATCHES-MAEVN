@@ -27,7 +27,6 @@ export default function CheckoutPage() {
   });
   
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
   const container = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -97,9 +96,8 @@ export default function CheckoutPage() {
 
       if (error) throw error;
       
-      setIsSuccess(true);
-      window.scrollTo(0, 0);
       clearCart();
+      navigate('/thank-you', { state: { orderSuccess: true }, replace: true });
     } catch (error) {
       console.error("Erreur lors de l'envoi :", error);
       alert("Une erreur s'est produite lors de l'envoi de votre commande. Veuillez réessayer.");
@@ -121,7 +119,7 @@ export default function CheckoutPage() {
     gsap.to(e.currentTarget, { scale: 1.02, duration: 0.1 });
   };
 
-  if (items.length === 0 && !isSuccess) {
+  if (items.length === 0) {
     return null; // Will redirect
   }
 
@@ -133,27 +131,10 @@ export default function CheckoutPage() {
       </Helmet>
 
       <main className="min-h-screen bg-[#0a0a0a] text-white flex flex-col">
-        {isSuccess ? (
-          <section className="flex-1 flex items-center justify-center py-32">
-            <div className="container mx-auto px-6 max-w-2xl text-center">
-              <div className="p-16 border border-white/10 rounded-2xl bg-[#111]">
-                <CheckCircle2 className="w-24 h-24 text-blue-600 mx-auto mb-8" />
-                <h2 className="text-2xl md:text-3xl font-bold mb-4 tracking-[0.2em] uppercase">Order Confirmed</h2>
-                <p className="text-sm text-white/60 mb-8 leading-relaxed">Merci pour votre confiance. Notre équipe vous contactera dans les prochaines 24h pour valider la livraison.</p>
-                <button 
-                  onClick={() => navigate('/')}
-                  className="bg-white text-[#0a0a0a] font-bold py-4 px-8 rounded-full uppercase tracking-widest text-xs hover:bg-gray-200 transition-colors"
-                >
-                  Retour à l'accueil
-                </button>
-              </div>
-            </div>
-          </section>
-        ) : (
-          <section id="commande" className="flex-1 py-12 md:py-24" ref={container}>
-            <div className="container mx-auto px-6 max-w-6xl">
-              <div className="flex items-center gap-4 mb-12">
-                <button onClick={() => navigate('/catalogue')} className="text-white/50 hover:text-white transition-colors text-xs font-bold uppercase tracking-widest">
+        <section id="commande" className="flex-1 py-12 md:py-24" ref={container}>
+          <div className="container mx-auto px-6 max-w-6xl">
+            <div className="flex items-center gap-4 mb-12">
+                <button onClick={() => navigate('/catalogue')} className="text-white/50 hover:text-white transition-colors text-xs font-medium uppercase tracking-widest">
                   ← Retour au catalogue
                 </button>
               </div>
@@ -162,11 +143,11 @@ export default function CheckoutPage() {
                 
                 {/* FORM COLUMN */}
                 <div className="checkout-col w-full lg:w-1/2">
-                  <h2 className="text-[10px] md:text-xs uppercase tracking-[0.3em] mb-12 text-white/50 font-bold">Détails de livraison</h2>
+                  <h2 className="text-[10px] md:text-xs uppercase tracking-[0.3em] mb-12 text-white/50 font-medium">Détails de livraison</h2>
                   
                   <form ref={formRef} onSubmit={envoyerCommande} className="space-y-8">
                     <div className="relative">
-                      <label className="block text-[10px] text-white/40 mb-2 uppercase tracking-widest font-bold">Nom complet *</label>
+                      <label className="block text-[10px] text-white/40 mb-2 uppercase tracking-widest font-medium">Nom complet *</label>
                       <input 
                         type="text" 
                         name="fullName"
@@ -175,14 +156,14 @@ export default function CheckoutPage() {
                         onChange={handleChange}
                         onFocus={handleFocus}
                         onBlur={handleBlur}
-                        className="w-full bg-transparent border-none outline-none py-2 text-white text-sm placeholder-white/20 transition-all font-bold"
+                        className="w-full bg-transparent border-none outline-none py-2 text-white text-sm placeholder-white/20 transition-all font-medium"
                         placeholder="Ex: Ahmed Alaoui"
                       />
                       <div className="h-[1px] w-full bg-[#333] absolute bottom-0 left-0 origin-left"></div>
                     </div>
                     
                     <div className="relative">
-                      <label className="block text-[10px] text-white/40 mb-2 uppercase tracking-widest font-bold">Téléphone *</label>
+                      <label className="block text-[10px] text-white/40 mb-2 uppercase tracking-widest font-medium">Téléphone *</label>
                       <input 
                         type="tel" 
                         name="phone"
@@ -191,7 +172,7 @@ export default function CheckoutPage() {
                         onChange={handleChange}
                         onFocus={handleFocus}
                         onBlur={handleBlur}
-                        className="w-full bg-transparent border-none outline-none py-2 text-white text-sm placeholder-white/20 transition-all font-bold"
+                        className="w-full bg-transparent border-none outline-none py-2 text-white text-sm placeholder-white/20 transition-all font-medium"
                         placeholder="06 00 00 00 00"
                         dir="ltr"
                       />
@@ -199,7 +180,7 @@ export default function CheckoutPage() {
                     </div>
                     
                     <div className="relative">
-                      <label className="block text-[10px] text-white/40 mb-2 uppercase tracking-widest font-bold">Ville *</label>
+                      <label className="block text-[10px] text-white/40 mb-2 uppercase tracking-widest font-medium">Ville *</label>
                       <input 
                         type="text" 
                         name="city"
@@ -208,14 +189,14 @@ export default function CheckoutPage() {
                         onChange={handleChange}
                         onFocus={handleFocus}
                         onBlur={handleBlur}
-                        className="w-full bg-transparent border-none outline-none py-2 text-white text-sm placeholder-white/20 transition-all font-bold"
+                        className="w-full bg-transparent border-none outline-none py-2 text-white text-sm placeholder-white/20 transition-all font-medium"
                         placeholder="Casablanca"
                       />
                       <div className="h-[1px] w-full bg-[#333] absolute bottom-0 left-0 origin-left"></div>
                     </div>
                     
                     <div className="relative">
-                      <label className="block text-[10px] text-white/40 mb-2 uppercase tracking-widest font-bold">Adresse complète *</label>
+                      <label className="block text-[10px] text-white/40 mb-2 uppercase tracking-widest font-medium">Adresse complète *</label>
                       <input 
                         type="text" 
                         name="address"
@@ -224,7 +205,7 @@ export default function CheckoutPage() {
                         onChange={handleChange}
                         onFocus={handleFocus}
                         onBlur={handleBlur}
-                        className="w-full bg-transparent border-none outline-none py-2 text-white text-sm placeholder-white/20 transition-all font-bold"
+                        className="w-full bg-transparent border-none outline-none py-2 text-white text-sm placeholder-white/20 transition-all font-medium"
                         placeholder="Quartier, Rue, N°"
                       />
                       <div className="h-[1px] w-full bg-[#333] absolute bottom-0 left-0 origin-left"></div>
@@ -234,7 +215,7 @@ export default function CheckoutPage() {
 
                 {/* SUMMARY COLUMN */}
                 <div className="checkout-col w-full lg:w-1/2 bg-[#111] p-8 md:p-12 rounded-2xl relative border border-white/5 h-fit">
-                  <h2 className="text-[10px] md:text-xs uppercase tracking-[0.3em] mb-12 text-white/50 font-bold">Résumé de la commande</h2>
+                  <h2 className="text-[10px] md:text-xs uppercase tracking-[0.3em] mb-12 text-white/50 font-medium">Résumé de la commande</h2>
                   
                   <div className="space-y-6 mb-8 max-h-[40vh] overflow-y-auto pr-2">
                     {items.map(item => (
@@ -243,11 +224,11 @@ export default function CheckoutPage() {
                           <img src={item.image} alt={`Résumé commande montre ${item.name}`} className="w-full h-full object-contain mix-blend-lighten opacity-90" />
                         </div>
                         <div className="flex-1">
-                          <h3 className="font-bold text-sm mb-1 uppercase tracking-wider">{item.name}</h3>
+                          <h3 className="font-medium text-sm mb-1 uppercase tracking-wider">{item.name}</h3>
                           <p className="text-white/40 text-xs uppercase tracking-widest">Quantité: {item.quantity}</p>
                         </div>
                         <div className="text-right">
-                          <span className="font-bold">{item.price * item.quantity} DH</span>
+                          <span className="font-medium">{item.price * item.quantity} DH</span>
                         </div>
                       </div>
                     ))}
@@ -256,8 +237,8 @@ export default function CheckoutPage() {
                   <div className="h-[1px] w-full bg-white/10 mb-8"></div>
                   
                   <div className="flex justify-between items-end mb-12">
-                    <span className="text-[10px] uppercase tracking-widest text-white/50 font-bold">Total à payer</span>
-                    <span className="text-3xl md:text-4xl font-bold tracking-tighter">{cartTotal} <span className="text-xl">DH</span></span>
+                    <span className="text-[10px] uppercase tracking-widest text-white/50 font-medium">Total à payer</span>
+                    <span className="text-3xl md:text-4xl font-medium tracking-tighter">{cartTotal} <span className="text-xl">DH</span></span>
                   </div>
                   
                   <button 
@@ -267,7 +248,7 @@ export default function CheckoutPage() {
                     onMouseLeave={handleButtonLeave}
                     onMouseDown={handleButtonDown}
                     onMouseUp={handleButtonUp}
-                    className="w-full bg-blue-600 text-white font-bold py-5 rounded-2xl uppercase tracking-widest text-xs hover:bg-blue-500 transition-colors disabled:opacity-50"
+                    className="w-full bg-blue-600 text-white font-medium py-5 rounded-2xl uppercase tracking-widest text-xs hover:bg-blue-500 transition-colors disabled:opacity-50"
                   >
                     {isSubmitting ? "Traitement..." : "Confirmer Ma Commande"}
                   </button>
@@ -279,7 +260,6 @@ export default function CheckoutPage() {
               </div>
             </div>
           </section>
-        )}
       </main>
     </>
   );

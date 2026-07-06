@@ -16,7 +16,7 @@ export default function CartSidebar({ isOpen, onClose }: { isOpen: boolean, onCl
       {/* Sidebar */}
       <div className={`fixed top-0 right-0 h-full w-full sm:w-96 bg-white z-50 shadow-2xl transform transition-transform duration-300 ease-in-out flex flex-col ${isOpen ? 'translate-x-0' : 'translate-x-full'}`}>
         <div className="p-6 border-b border-gray-100 flex items-center justify-between bg-white">
-          <h2 className="font-bold uppercase tracking-[0.2em] text-sm">Mon Panier ({cartCount})</h2>
+          <h2 className="font-medium uppercase tracking-[0.2em] text-sm">Mon Panier ({cartCount})</h2>
           <button onClick={onClose} className="p-2 hover:bg-gray-100 rounded-full transition-colors w-11 h-11 flex items-center justify-center">
             <X className="w-5 h-5" />
           </button>
@@ -25,8 +25,8 @@ export default function CartSidebar({ isOpen, onClose }: { isOpen: boolean, onCl
         <div className="flex-1 overflow-y-auto p-6 flex flex-col gap-6">
           {items.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-full text-gray-400 gap-4">
-              <p className="text-sm uppercase tracking-wider font-bold">Votre panier est vide</p>
-              <Link to="/catalogue" onClick={onClose} className="border border-[#0a0a0a] text-[#0a0a0a] px-8 py-3 text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-[#0a0a0a] hover:text-white transition-colors rounded-full">
+              <p className="text-sm uppercase tracking-wider font-medium">Votre panier est vide</p>
+              <Link to="/catalogue" onClick={onClose} className="border border-[#0a0a0a] text-[#0a0a0a] px-8 py-3 text-[10px] font-medium uppercase tracking-[0.2em] hover:bg-[#0a0a0a] hover:text-white transition-colors rounded-full">
                 Découvrir nos montres
               </Link>
             </div>
@@ -37,12 +37,12 @@ export default function CartSidebar({ isOpen, onClose }: { isOpen: boolean, onCl
                   <img src={item.image} alt={`Miniature montre ${item.name}`} className="w-full h-full object-contain mix-blend-multiply" />
                 </div>
                 <div className="flex-1 flex flex-col justify-center">
-                  <h3 className="font-bold text-xs uppercase tracking-wider mb-1">{item.name}</h3>
-                  <div className="font-bold text-sm mb-3">{item.price} DH</div>
+                  <h3 className="font-medium text-xs uppercase tracking-wider mb-1">{item.name}</h3>
+                  <div className="font-medium text-sm mb-3">{item.price} DH</div>
                   <div className="flex items-center gap-4">
-                    <button onClick={() => updateQuantity(item.id, item.quantity - 1)} className="w-11 h-11 rounded bg-gray-100 flex items-center justify-center font-bold text-sm hover:bg-gray-200 transition-colors">-</button>
-                    <span className="text-xs font-bold w-4 text-center">{item.quantity}</span>
-                    <button onClick={() => updateQuantity(item.id, item.quantity + 1)} className="w-11 h-11 rounded bg-gray-100 flex items-center justify-center font-bold text-sm hover:bg-gray-200 transition-colors">+</button>
+                    <button onClick={() => updateQuantity(item.id, item.quantity - 1)} className="w-11 h-11 rounded bg-gray-100 flex items-center justify-center font-medium text-sm hover:bg-gray-200 transition-colors">-</button>
+                    <span className="text-xs font-medium w-4 text-center">{item.quantity}</span>
+                    <button onClick={() => updateQuantity(item.id, item.quantity + 1)} className="w-11 h-11 rounded bg-gray-100 flex items-center justify-center font-medium text-sm hover:bg-gray-200 transition-colors">+</button>
                   </div>
                 </div>
                 <button 
@@ -60,13 +60,13 @@ export default function CartSidebar({ isOpen, onClose }: { isOpen: boolean, onCl
         {items.length > 0 && (
           <div className="p-6 border-t border-gray-100 bg-white">
             <div className="flex justify-between items-center mb-6">
-              <span className="font-bold text-xs uppercase tracking-wider text-gray-500">Total</span>
-              <span className="font-bold text-xl">{cartTotal} DH</span>
+              <span className="font-medium text-xs uppercase tracking-wider text-gray-500">Total</span>
+              <span className="font-medium text-xl">{cartTotal} DH</span>
             </div>
             <Link 
               to="/checkout" 
               onClick={onClose}
-              className="w-full flex items-center justify-center bg-[#0a0a0a] text-white py-4 rounded-full font-bold uppercase tracking-[0.2em] text-xs hover:bg-gray-800 transition-colors active:scale-95 transform duration-200"
+              className="w-full flex items-center justify-center bg-[#0a0a0a] text-white py-4 rounded-full font-medium uppercase tracking-[0.2em] text-xs hover:bg-gray-800 transition-colors active:scale-95 transform duration-200"
             >
               Commander
             </Link>

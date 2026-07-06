@@ -58,7 +58,7 @@ export default function FloatingWhatsApp() {
                   <MessageCircle className="w-6 h-6" />
                 </div>
                 <div>
-                  <h4 className="font-bold text-sm">MAEVN WATCHES Support</h4>
+                  <h4 className="font-medium text-sm">MAEVN WATCHES Support</h4>
                   <p className="text-[10px] text-white/80">Typically replies instantly</p>
                 </div>
               </div>
@@ -79,7 +79,7 @@ export default function FloatingWhatsApp() {
                 href="https://wa.me/212710900502" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="w-full bg-[#25D366] text-white flex justify-center items-center gap-2 py-3 rounded-full font-bold text-sm hover:bg-[#20bd5a] transition-colors"
+                className="w-full bg-[#25D366] text-white flex justify-center items-center gap-2 py-3 rounded-full font-medium text-sm hover:bg-[#20bd5a] transition-colors"
               >
                 <Send className="w-4 h-4" /> Start Chat
               </a>
