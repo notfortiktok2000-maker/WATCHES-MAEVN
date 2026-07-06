@@ -2,7 +2,7 @@ import { useCart } from "../lib/CartContext";
 import { X, Trash2 } from "lucide-react";
 import { Link } from "react-router-dom";
 
-export default function CartSidebar({ isOpen, onClose }: { isOpen: boolean, onClose: () => void }) {
+export default function CartSidebar({ isOpen, onClose, onCheckout }: { isOpen: boolean, onClose: () => void, onCheckout: () => void }) {
   const { items, removeFromCart, updateQuantity, cartTotal, cartCount } = useCart();
 
   return (
@@ -63,13 +63,12 @@ export default function CartSidebar({ isOpen, onClose }: { isOpen: boolean, onCl
               <span className="font-medium text-xs uppercase tracking-wider text-gray-500">Total</span>
               <span className="font-medium text-xl">{cartTotal} DH</span>
             </div>
-            <Link 
-              to="/checkout" 
-              onClick={onClose}
+            <button 
+              onClick={onCheckout}
               className="w-full flex items-center justify-center bg-[#0a0a0a] text-white py-4 rounded-full font-medium uppercase tracking-[0.2em] text-xs hover:bg-gray-800 transition-colors active:scale-95 transform duration-200"
             >
               Commander
-            </Link>
+            </button>
           </div>
         )}
       </div>

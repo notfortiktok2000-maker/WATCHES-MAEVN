@@ -5,6 +5,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    base: '/', // Configuration explicite de la base pour Netlify
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {

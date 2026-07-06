@@ -8,7 +8,7 @@ import { useGSAP } from "@gsap/react";
 export default function ThankYou() {
   const location = useLocation();
   const navigate = useNavigate();
-  const iconRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     // Only allow access if navigated here with orderSuccess state
@@ -18,13 +18,28 @@ export default function ThankYou() {
   }, [location, navigate]);
 
   useGSAP(() => {
-    if (iconRef.current) {
-      gsap.fromTo(iconRef.current,
-        { scale: 0.5, opacity: 0 },
-        { scale: 1, opacity: 1, duration: 0.8, ease: "back.out(1.5)" }
-      );
+    if (containerRef.current) {
+      const icon = containerRef.current.querySelector('.success-icon');
+      const elements = containerRef.current.querySelectorAll('.animate-item');
+      
+      const tl = gsap.timeline();
+      
+      if (icon) {
+        tl.fromTo(icon,
+          { scale: 0.5, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(1.5)" }
+        );
+      }
+      
+      if (elements.length > 0) {
+        tl.fromTo(elements,
+          { y: 20, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.5, stagger: 0.15, ease: "power2.out" },
+          "-=0.2"
+        );
+      }
     }
-  }, { scope: iconRef });
+  }, { scope: containerRef });
 
   if (!location.state?.orderSuccess) return null;
 
@@ -34,32 +49,32 @@ export default function ThankYou() {
         <title>Merci - MAEVN WATCHES</title>
       </Helmet>
 
-      <main className="min-h-screen bg-[#0a0a0a] text-white flex flex-col items-center justify-center py-20 px-6">
-        <div className="max-w-xl w-full bg-[#111] border border-white/10 rounded-[24px] p-10 md:p-16 text-center">
-          <div ref={iconRef} className="flex justify-center mb-8">
-            <div className="w-24 h-24 bg-white/5 rounded-full flex items-center justify-center">
-              <CheckCircle2 className="w-12 h-12 text-green-500" />
+      <main className="flex-1 w-full bg-[#0a0a0a] text-white flex flex-col items-center justify-center p-4 sm:p-6 py-12 md:py-16">
+        <div ref={containerRef} className="max-w-xl w-full bg-[#111] border border-white/10 rounded-[24px] p-8 sm:p-12 md:p-14 text-center mx-auto my-auto shadow-2xl">
+          <div className="success-icon flex justify-center mb-8">
+            <div className="w-20 h-20 md:w-24 md:h-24 bg-white/5 rounded-full flex items-center justify-center">
+              <CheckCircle2 className="w-10 h-10 md:w-12 md:h-12 text-green-500" />
             </div>
           </div>
           
-          <h1 className="text-2xl md:text-3xl font-medium uppercase tracking-[0.1em] mb-6">
+          <h1 className="animate-item text-xl sm:text-2xl md:text-3xl font-semibold uppercase tracking-[0.1em] mb-6 text-white">
             Merci pour votre commande !
           </h1>
           
-          <p className="text-gray-400 text-sm md:text-base leading-relaxed mb-8">
+          <p className="animate-item text-gray-300 font-light text-sm md:text-base leading-relaxed mb-10">
             Nous vous contacterons très rapidement par WhatsApp pour confirmer votre commande et valider la livraison.
           </p>
           
-          <div className="bg-white/5 border border-white/10 rounded-xl p-5 mb-10 flex items-center justify-center gap-4">
-            <Gift className="w-6 h-6 text-yellow-500 flex-shrink-0" />
-            <span className="text-sm font-medium">
-              🎁 Une surprise bonus vous attend à l'ouverture du colis !
+          <div className="animate-item bg-white/5 border border-white/10 rounded-xl p-6 md:p-8 mb-10 flex flex-col sm:flex-row items-center justify-center gap-4 shadow-inner">
+            <Gift className="w-8 h-8 text-yellow-500 flex-shrink-0" />
+            <span className="text-sm md:text-base font-light text-gray-200 text-center sm:text-left">
+              Une surprise bonus vous attend à l'ouverture du colis !
             </span>
           </div>
           
           <button 
             onClick={() => navigate('/catalogue')}
-            className="w-full sm:w-auto bg-white text-[#0a0a0a] font-medium py-4 px-10 rounded-full uppercase tracking-widest text-xs hover:bg-gray-200 transition-colors active:scale-95"
+            className="animate-item w-full sm:w-auto bg-white text-[#0a0a0a] font-medium py-4 px-10 rounded-full uppercase tracking-widest text-xs hover:bg-gray-200 transition-colors active:scale-95"
           >
             Continuer mes achats
           </button>

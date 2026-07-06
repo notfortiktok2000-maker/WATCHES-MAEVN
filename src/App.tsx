@@ -11,7 +11,6 @@ import ScrollToTop from "./components/ScrollToTop";
 import Header from "./components/Header";
 import Home from "./pages/Home";
 import Catalogue from "./pages/Catalogue";
-import CheckoutPage from "./pages/CheckoutPage";
 import ThankYou from "./pages/ThankYou";
 
 export default function App() {
@@ -26,7 +25,6 @@ export default function App() {
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/catalogue" element={<Catalogue />} />
-                <Route path="/checkout" element={<CheckoutPage />} />
                 <Route path="/thank-you" element={<ThankYou />} />
               </Routes>
             </div>
